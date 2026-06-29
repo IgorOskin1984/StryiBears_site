@@ -1,76 +1,62 @@
-import React, { useRef } from "react";
-import s from './Menu.module.css'
+//Menu.jsx
+import React from "react";
+import s from "./Menu.module.css";
 import { NavLinks } from "../NavLinks/NavLinks";
-import SelectPage from "../Menu_Small_Components/SelectPage";
-import { showMenuTitlesAC } from "../../../Redux/header-toolkitSlice";
 import { useDispatch } from "react-redux";
-
-
-const menuLinkCreater = (arr, props) => arr.map((title) => {
-
-	const dispatch = useDispatch()
-
-	const onPageItemClick = () => {
-		dispatch(showMenuTitlesAC())
-	}
-
-	const newTitle = (name) => {
-		const capitalizedWords = name.split(' ').map(word => {
-			return word.charAt(0).toUpperCase() + word.slice(1);
-		});
-		return capitalizedWords.join(" ")
-	}
-
-	if (!title) {
-		return console.error('error at initial array headerSlice');
-	}
-
-	const path = (title) => {
-		const capitalizedWords = title.split(' ').map(word => {
-			return word.charAt(0).toUpperCase() + word.slice(1);
-		});
-		const joiningWord = capitalizedWords.join("")
-		const newPath = joiningWord.charAt(0).toLowerCase() + joiningWord.slice(1)
-		return newPath;
-	}
-
-	let newtitle = newTitle(title)
-	title = path(title);
-
-
-	switch (newtitle) {
-		case 'Pages':
-			return (
-				<SelectPage key={title}
-					title={newtitle}
-					links={props.links}
-					onPageItemClick={onPageItemClick}
-				/>
-			)
-		default:
-			return (
-				<NavLinks
-					onPageItemClick={onPageItemClick}
-					key={title}
-					linkPath={title}
-					title={newtitle} />
-			)
-	}
-
-})
+import { showMenuTitlesAC } from "../../../Redux/header-toolkitSlice";
+import GroupsDropdown from "../Menu_Small_Components/GroupsDropdown";
 
 export const Menu = (props) => {
-	//const componentRef = useRef(null);
-	return (
-		<>
-			<nav className={s.menu}>
-				<div className={`${s.menuBody} ${props.isToggle ? s.openBodyMenu : ''} `}>
-					<ul className={s.menuList}>
-						{/*<MenuLink />*/}
-						{menuLinkCreater(props.menuTitles, props)}
-					</ul>
-				</div>
-			</nav>
-		</>
-	)
-}
+  const dispatch = useDispatch();
+
+  const onPageItemClick = () => {
+    dispatch(showMenuTitlesAC());
+  };
+
+  const formatTitle = (name) =>
+    name
+      .split(" ")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
+
+  const formatPath = (title) => {
+    const words = title
+      .split(" ")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1));
+    const joined = words.join("");
+    return joined.charAt(0).toLowerCase() + joined.slice(1);
+  };
+
+  return (
+    <nav className={s.menu}>
+      <div className={`${s.menuBody} ${props.isToggle ? s.openBodyMenu : ""}`}>
+        <ul className={s.menuList}>
+          {props.menuTitles.map((title) => {
+            const formatted = formatTitle(title);
+            const path = formatPath(title);
+
+            if (formatted === "Groups") {
+              return (
+                <GroupsDropdown
+                  key="groups"
+                  title="Групи"
+                  groupLinks={props.groupLinks}
+                  onPageItemClick={onPageItemClick}
+                />
+              );
+            }
+
+            return (
+              <NavLinks
+                key={path}
+                linkPath={path}
+                title={formatted}
+                onPageItemClick={onPageItemClick}
+              />
+            );
+          })}
+        </ul>
+      </div>
+    </nav>
+  );
+};

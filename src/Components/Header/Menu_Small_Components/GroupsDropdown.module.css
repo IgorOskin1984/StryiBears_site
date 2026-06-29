@@ -1,0 +1,44 @@
+.dropdownItem {
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+}
+
+.dropdownTitle {
+  color: #fff;
+  font-size: 14px;
+  text-transform: uppercase;
+  padding: 10px 15px;
+  display: block;
+}
+
+.dropdownTitle:hover {
+  color: #f0a500;
+}
+
+.dropdownList {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #1a1a2e;
+  min-width: 180px;
+  padding: 8px 0;
+  list-style: none;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.dropdownLink {
+  display: block;
+  padding: 10px 16px;
+  color: #ccc;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.dropdownLink:hover {
+  background-color: #f0a500;
+  color: #fff;
+}
