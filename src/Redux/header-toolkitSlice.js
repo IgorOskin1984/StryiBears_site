@@ -4,10 +4,10 @@ import { createSlice } from "@reduxjs/toolkit";
 const headerSlice = createSlice({
   name: "headerSliceName",
   initialState: {
-    headerLinks: ["home", "aboutUs", "groups", "contact", "blog"],
+    headerLinks: ["home", "aboutUs", "contact", "blog"],
     menuTitles: ["home", "about us", "groups", "contact", "blog"],
     groupLinks: [
-      { title: "Молодша група", slug: "junior" },
+      { title: "Молодша група", slug: "little" }, // було junior → стало little
       { title: "Середня група", slug: "middle" },
       { title: "Старша група", slug: "big" },
     ],

@@ -1,3 +1,4 @@
+//HomePage.jsx
 import React, { useEffect, useRef } from "react";
 import ServicesPageContainer from "../Page-Services/Container_ServicesPage";
 import WhyUsContainer from "../Page-AboutUs/WhyUs-Page/Container_WhyUs";
@@ -7,28 +8,34 @@ import TestimonialsContainer from "../Page-Testimonials/Container_TestimonialsPa
 import BlogPageContaimer from "../Page-Blog/Container_BlogPage";
 import ReadyToStartContainer from "../Page-Contact/Container_ContactPage";
 
-const HomePage = ({ peoplsPhotos, buttonText, buttonColor, aboutPageContent }) => {
-	const ref = useRef(null);
+const HomePage = ({
+  peoplsPhotos,
+  buttonText,
+  buttonColor,
+  aboutPageContent,
+}) => {
+  const ref = useRef(null);
 
-	useEffect(() => {
-		ref.current.scrollIntoView({ behavior: 'smooth' });
-	}, []);
+  useEffect(() => {
+    ref.current.scrollIntoView({ behavior: "smooth" });
+  }, []);
 
-	return (
-		<div ref={ref}>
-			<AboutPage_1
-				peoplsPhotos={peoplsPhotos}
-				buttonText={buttonText}
-				buttonColor={buttonColor}
-				aboutPageContent={aboutPageContent}
-			/>
-			<ServicesPageContainer />
-			<WhyUsContainer />
-			<AdvantagesPageContainer />
-			<TestimonialsContainer />
-			<BlogPageContaimer />
-			<ReadyToStartContainer />
-		</div>)
-}
+  return (
+    <div ref={ref}>
+      <AboutPage_1
+        peoplsPhotos={peoplsPhotos}
+        buttonText={buttonText}
+        buttonColor={buttonColor}
+        aboutPageContent={aboutPageContent}
+      />
+      <ServicesPageContainer />
+      <WhyUsContainer />
+      <AdvantagesPageContainer />
+      <TestimonialsContainer />
+      <BlogPageContaimer />
+      <ReadyToStartContainer />
+    </div>
+  );
+};
 
 export default HomePage;
