@@ -2,6 +2,7 @@ import React, { Suspense, forwardRef } from "react";
 import s from "./Main.module.css";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import GroupsPageContainer from "./Page-Groups/Container_GroupsPage";
+import ChildCardContainer from "./Page-Groups/Container_ChildCard";
 
 const renderComponent = (componentName, componentRef) => {
   const folderName = `Page-${componentName}`;
@@ -43,6 +44,10 @@ const Main = forwardRef((props, ref) => {
 
         {/* Маршрути для груп — окремо від динамічного роутера */}
         <Route path="/groups/:slug" element={<GroupsPageContainer />} />
+        <Route
+          path="/groups/:slug/child/:childId"
+          element={<ChildCardContainer />}
+        />
 
         {routerCreater(props.headerLinks, ref)}
       </Routes>
